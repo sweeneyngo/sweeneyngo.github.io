@@ -4,6 +4,10 @@ on:
   push:
     branches: ['main']
 
+  # Rebuild daily so new ifuxyl.dev/<repo> sites show up on /projects
+  schedule:
+    - cron: '17 11 * * *'
+
   # Run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -71,6 +75,7 @@ jobs:
         run: pnpm run build
         env:
           NEXT_TELEMETRY_DISABLED: '1' # Optional: Disable Next.js telemetry
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # GitHub API for /projects
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
