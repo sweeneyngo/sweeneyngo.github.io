@@ -1,3 +1,12 @@
+.page code {
+  font-weight: 500;
+  font-size: 0.85em;
+  letter-spacing: -0.01em;
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
 .project {
   display: block;
   margin-top: 0.5rem;

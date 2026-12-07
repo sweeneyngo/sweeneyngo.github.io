@@ -21,7 +21,7 @@ const tagsOf = (project: { language: string | null; topics: string[] }) =>
 
 export default function Projects() {
   return (
-    <div>
+    <div className={styles.page}>
       <h1>Projects</h1>
       <p>
         Everything living under <code>ifuxyl.dev/</code>, pulled from GitHub at
