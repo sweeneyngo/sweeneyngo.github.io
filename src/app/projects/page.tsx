@@ -28,28 +28,25 @@ export default function Projects() {
         build time — newest activity first.
       </p>
       {projects.map((project) => (
-        <section
+        <a
           key={project.name}
           id={project.name}
+          href={project.url}
           className={styles.project}
         >
           <div className={styles.smallHeading}>
             <SmallBlock>{shortDate(project.pushedAt)}</SmallBlock>
             <div className={styles.divider} />
           </div>
-          <h4 className={styles.title}>
-            <a href={project.url}>{project.name}</a>
-          </h4>
+          <h4 className={styles.title}>{project.name}</h4>
           <div className={styles.body}>
             {project.intro.length > 0 ? (
-              <Markdown>{project.intro.join('\n\n')}</Markdown>
+              <Markdown components={{ a: 'span' }}>
+                {project.intro.join('\n\n')}
+              </Markdown>
             ) : (
               <p>{project.description}</p>
             )}
-          </div>
-          <div className={styles.links}>
-            <a href={project.url}>visit ifuxyl.dev/{project.name} →</a>
-            <a href={project.source}>source</a>
           </div>
           <div className={styles.tags}>
             {tagsOf(project).map((tag) => (
@@ -58,7 +55,7 @@ export default function Projects() {
               </div>
             ))}
           </div>
-        </section>
+        </a>
       ))}
     </div>
   );

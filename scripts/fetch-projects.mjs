@@ -104,7 +104,6 @@ async function main() {
       return {
         name: r.name,
         url: `${SITE}/${r.name}/`,
-        source: r.html_url,
         description: r.description ?? '',
         intro: readme ? readmeIntro(readme, r.name) : [],
         language: r.language,

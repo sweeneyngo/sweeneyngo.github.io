@@ -1,7 +1,16 @@
 .project {
+  display: block;
   margin-top: 0.5rem;
   margin-bottom: 2.5rem;
   scroll-margin-top: 4rem;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.project:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .smallHeading {
@@ -17,29 +26,14 @@
 
 .title {
   margin: 1.25rem 0 0.75rem;
+  color: #222;
+  font-size: 2.25rem;
   line-height: 1.5rem;
   letter-spacing: -0.04em;
 }
 
-.title a {
-  color: #222;
-  font-size: 2.25rem;
-  text-decoration: none;
-}
-
-.title a:hover {
-  text-decoration: underline;
-}
-
 .body p {
   margin-bottom: 0.5rem;
-}
-
-.links {
-  display: flex;
-  gap: 1rem;
-  margin: 0.25rem 0 0.75rem;
-  font-size: 1rem;
 }
 
 .tags {
