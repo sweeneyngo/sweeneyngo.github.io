@@ -18,6 +18,9 @@
 dist/
 /dist/
 
+# generated at build time by scripts/fetch-projects.mjs
+/src/data/projects.json
+
 # misc
 .DS_Store
 *.pem

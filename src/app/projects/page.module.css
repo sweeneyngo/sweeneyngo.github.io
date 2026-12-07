@@ -1,0 +1,54 @@
+.project {
+  display: block;
+  margin-top: 0.5rem;
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 4rem;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.project:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.smallHeading {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+}
+
+.divider {
+  margin-left: 8px;
+  border-bottom: 1px solid gray;
+}
+
+.title {
+  margin: 1.25rem 0 0.75rem;
+  color: #222;
+  font-size: 2.25rem;
+  line-height: 1.5rem;
+  letter-spacing: -0.04em;
+}
+
+.body p {
+  margin-bottom: 0.5rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.tag {
+  border: 1px solid #cacaca;
+  padding: 0 0.5rem;
+}
+
+.tag p {
+  font-size: 0.8rem;
+  line-height: 1.1rem;
+  margin: 0;
+}

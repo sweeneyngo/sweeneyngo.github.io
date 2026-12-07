@@ -33,6 +33,9 @@ export default function Nav() {
           <Link href="/blog">blog</Link>
         </p>
         <p>
+          <Link href="/projects">projects</Link>
+        </p>
+        <p>
           <Link href="/rss.xml">rss</Link>
         </p>
         <div onClick={() => handleClick()} className={styles.egg}>
