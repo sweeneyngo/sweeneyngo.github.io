@@ -92,7 +92,7 @@ function readmeIntro(markdown, repo) {
 async function main() {
   const repos = (await listRepos())
     .filter((r) => r.has_pages && !r.fork && !r.archived && !r.private)
-    .filter((r) => r.name !== SELF)
+    .filter((r) => r.name !== SELF && r.name.toLowerCase() !== 'fizz')
     .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at));
 
   const projects = await Promise.all(
@@ -121,7 +121,7 @@ async function main() {
   );
 }
 
-main().catch((error) => {
+await main().catch((error) => {
   if (!process.env.CI && fs.existsSync(OUT)) {
     console.warn(`projects: fetch failed, reusing ${OUT}\n${error}`);
     return;
