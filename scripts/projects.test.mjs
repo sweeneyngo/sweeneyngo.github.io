@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-test('owner-only Fizz is absent from the public project list', async () => {
+test('lists public Pages projects including fizz and skips ineligible repos', async () => {
   const cwd = process.cwd();
   const dir = mkdtempSync(join(tmpdir(), 'portfolio-'));
   const fetch = globalThis.fetch;
@@ -12,11 +12,24 @@ test('owner-only Fizz is absent from the public project list', async () => {
     process.chdir(dir);
     globalThis.fetch = async (url) => {
       if (url.endsWith('/readme')) return new Response('Example');
-      return Response.json(['gram', 'Fizz', 'fizz', 'sweeneyngo.github.io'].map(name => ({ name, has_pages: true, pushed_at: '2026-01-01' })));
+      const repo = { has_pages: true, pushed_at: '2026-01-01' };
+      return Response.json([
+        { ...repo, name: 'gram' },
+        { ...repo, name: 'fizz', pushed_at: '2026-01-02' },
+        { ...repo, name: 'sweeneyngo.github.io' },
+        { ...repo, name: 'private', private: true },
+        { ...repo, name: 'fork', fork: true },
+        { ...repo, name: 'archived', archived: true },
+        { ...repo, name: 'no-pages', has_pages: false },
+      ]);
     };
     await import('./fetch-projects.mjs');
     const projects = JSON.parse(readFileSync('src/data/projects.json', 'utf8'));
-    assert.deepEqual(projects.map(p => p.name), ['gram']);
+    assert.deepEqual(
+      projects.map((project) => project.name),
+      ['fizz', 'gram'],
+    );
+    assert.equal(projects[0].url, 'https://ifuxyl.dev/fizz/');
   } finally {
     globalThis.fetch = fetch;
     process.chdir(cwd);
