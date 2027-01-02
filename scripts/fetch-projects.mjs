@@ -92,7 +92,7 @@ function readmeIntro(markdown, repo) {
 async function main() {
   const repos = (await listRepos())
     .filter((r) => r.has_pages && !r.fork && !r.archived && !r.private)
-    .filter((r) => r.name !== SELF && r.name.toLowerCase() !== 'fizz')
+    .filter((r) => r.name !== SELF)
     .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at));
 
   const projects = await Promise.all(
